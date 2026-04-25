@@ -1,17 +1,29 @@
-# 结构化任务拆解 Agent：Plan-and-Solve 复杂任务分步执行
+# Plan and Execute
 
-基于 Plan-and-Solve 范式实现复杂任务自动拆解与分步执行，将多跳逻辑问题转化为原子步骤顺序执行，降低推理难度并提升可解释性。
+最小可用的规划执行流程框架。
 
-## 核心特性
+## 运行命令
 
-- **任务规划**: 目标分解与步骤生成
-- **依赖分析**: 步骤间前置关系识别
-- **分步执行**: 原子任务顺序/并行执行
-- **结果整合**: 子结果汇总与最终输出
+```bash
+# 安装依赖
+pip install -r requirements.txt
 
-## 适用场景
+# 运行演示
+python -m plan_and_execute
 
-- 复杂问题求解
-- 多步骤工作流
-- 可解释性要求高的场景
-- 任务自动化编排
+# 运行演示（带自定义任务）
+python -m plan_and_execute "Your custom task here"
+
+# 运行测试
+pytest tests/ -v
+```
+
+## 验收要点
+
+- [ ] `python -m plan_and_execute` 正常执行三阶段流程（规划→执行→汇总）
+- [ ] 步骤按依赖关系顺序执行，无依赖的步骤可并行
+- [ ] 汇总步骤正确整合所有步骤结果
+- [ ] `pytest` 全部测试通过（拓扑顺序、依赖错误检测）
+- [ ] 自依赖 → 抛出 `SelfDependencyError`
+- [ ] 依赖不存在 → 抛出 `MissingDependencyError`
+- [ ] 循环依赖 → 抛出 `CircularDependencyError`
